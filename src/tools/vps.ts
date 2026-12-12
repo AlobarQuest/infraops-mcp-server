@@ -3,7 +3,7 @@
  *
  * Every tool accepts an `instance` parameter:
  *   - "prod" (default) → OVHcloud VPS via SSH (existing path, unchanged).
- *   - "dev"            → OrbStack `ubuntu` machine via `orb run` (no user SSH setup required).
+ *   - "dev"            → OrbStack `local-dev-ops-vm` machine via `orb run` (no user SSH setup required).
  *
  * Callers already use `coolify_*({instance: "dev"})` to query the dev Coolify; these tools
  * must mirror that routing so follow-up VPS introspection lands on the same host. Leaving
@@ -39,7 +39,7 @@ export function registerVPSTools(server: McpServer): void {
       title: 'Execute VPS Command',
       description:
         'Run a shell command on the selected VPS and return stdout, stderr, and exit code. ' +
-        "Targets OVHcloud prod by default; pass instance='dev' to run inside the OrbStack ubuntu machine. " +
+        "Targets OVHcloud prod by default; pass instance='dev' to run inside the OrbStack local-dev-ops-vm machine. " +
         'Use for any ad-hoc operation: checking processes, installing packages, inspecting logs, etc.',
       inputSchema: {
         instance: instanceSchema,
@@ -101,7 +101,7 @@ export function registerVPSTools(server: McpServer): void {
       description:
         'Get a comprehensive health snapshot of the selected VPS: uptime, CPU load, memory usage, ' +
         'disk usage, running Docker containers count, and top processes by CPU. ' +
-        "Targets OVHcloud prod by default; pass instance='dev' for the OrbStack ubuntu machine.",
+        "Targets OVHcloud prod by default; pass instance='dev' for the OrbStack local-dev-ops-vm machine.",
       inputSchema: {
         instance: instanceSchema,
       },
@@ -156,7 +156,7 @@ export function registerVPSTools(server: McpServer): void {
       title: 'Read VPS File',
       description:
         'Read the contents of a file on the selected VPS. ' +
-        "Targets OVHcloud prod by default; pass instance='dev' for the OrbStack ubuntu machine.",
+        "Targets OVHcloud prod by default; pass instance='dev' for the OrbStack local-dev-ops-vm machine.",
       inputSchema: {
         instance: instanceSchema,
         path: z.string().min(1).describe('Absolute path to the file on the VPS'),
@@ -191,7 +191,7 @@ export function registerVPSTools(server: McpServer): void {
       title: 'Write VPS File',
       description:
         "Write content to a file on the selected VPS. Creates the file if it doesn't exist, overwrites if it does. " +
-        "Targets OVHcloud prod by default; pass instance='dev' for the OrbStack ubuntu machine.",
+        "Targets OVHcloud prod by default; pass instance='dev' for the OrbStack local-dev-ops-vm machine.",
       inputSchema: {
         instance: instanceSchema,
         path: z.string().min(1).describe('Absolute path for the file on the VPS'),
@@ -235,7 +235,7 @@ export function registerVPSTools(server: McpServer): void {
       title: 'List Docker Containers',
       description:
         'List running Docker containers on the selected VPS. Shows name, image, status, ports, and size. ' +
-        "Targets OVHcloud prod by default; pass instance='dev' for the OrbStack ubuntu machine " +
+        "Targets OVHcloud prod by default; pass instance='dev' for the OrbStack local-dev-ops-vm machine " +
         '(docker is invoked via sudo on dev).',
       inputSchema: {
         instance: instanceSchema,
@@ -277,7 +277,7 @@ export function registerVPSTools(server: McpServer): void {
       title: 'Get Docker Container Logs',
       description:
         'Retrieve logs from a Docker container on the selected VPS. ' +
-        "Targets OVHcloud prod by default; pass instance='dev' for the OrbStack ubuntu machine.",
+        "Targets OVHcloud prod by default; pass instance='dev' for the OrbStack local-dev-ops-vm machine.",
       inputSchema: {
         instance: instanceSchema,
         container: z.string().min(1).describe('Container name or ID'),
@@ -349,7 +349,7 @@ export function registerVPSTools(server: McpServer): void {
       description:
         'Get current CPU, memory, network, and disk I/O usage for all running containers on the selected VPS. ' +
         "One-shot snapshot (not streaming). Targets OVHcloud prod by default; pass instance='dev' for " +
-        'the OrbStack ubuntu machine.',
+        'the OrbStack local-dev-ops-vm machine.',
       inputSchema: {
         instance: instanceSchema,
       },

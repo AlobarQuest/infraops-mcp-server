@@ -6,7 +6,7 @@
  * no authorized_keys setup because OrbStack exposes each machine natively on the host.
  *
  * Environment variables:
- *   VPS_DEV_ORB_MACHINE - OrbStack machine name for the dev VPS (default: "ubuntu")
+ *   VPS_DEV_ORB_MACHINE - OrbStack machine name for the dev VPS (default: "local-dev-ops-vm")
  */
 
 import { execFile, spawnSync } from 'node:child_process';
@@ -21,7 +21,7 @@ export interface OrbExecResult {
 }
 
 export function getOrbMachine(): string {
-  return process.env.VPS_DEV_ORB_MACHINE || 'ubuntu';
+  return process.env.VPS_DEV_ORB_MACHINE || 'local-dev-ops-vm';
 }
 
 /**

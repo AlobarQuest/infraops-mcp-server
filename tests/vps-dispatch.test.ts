@@ -23,7 +23,7 @@ vi.mock('../src/services/orb-client.js', () => ({
       _opts: { timeout?: number; allowFailure?: boolean },
     ) => ({ stdout: 'orb-stdout', stderr: '', exitCode: 0 }),
   ),
-  getOrbMachine: vi.fn(() => process.env.VPS_DEV_ORB_MACHINE || 'ubuntu'),
+  getOrbMachine: vi.fn(() => process.env.VPS_DEV_ORB_MACHINE || 'local-dev-ops-vm'),
   handleOrbError: vi.fn((e: unknown) => `orb error: ${String(e)}`),
   isOrbConfigured: vi.fn(() => true),
 }));
@@ -71,7 +71,7 @@ describe('vpsExec routing', () => {
     });
 
     expect(orbExecMock).toHaveBeenCalledTimes(1);
-    expect(orbExecMock).toHaveBeenCalledWith('ubuntu', 'hostname', {
+    expect(orbExecMock).toHaveBeenCalledWith('local-dev-ops-vm', 'hostname', {
       timeout: 5000,
       allowFailure: true,
     });
@@ -118,7 +118,7 @@ describe('vpsReadFile routing', () => {
 
     expect(orbExecMock).toHaveBeenCalledTimes(1);
     const [machine, command] = orbExecMock.mock.calls[0]!;
-    expect(machine).toBe('ubuntu');
+    expect(machine).toBe('local-dev-ops-vm');
     expect(command).toBe("cat '/etc/os-release'");
     expect(sshReadFileMock).not.toHaveBeenCalled();
     expect(content).toBe('dev-file-contents');
@@ -161,7 +161,7 @@ describe('vpsWriteFile routing', () => {
     await vpsWriteFile('dev', '/tmp/a.txt', 'line1\nline2');
 
     const [machine, command] = orbExecMock.mock.calls[0]!;
-    expect(machine).toBe('ubuntu');
+    expect(machine).toBe('local-dev-ops-vm');
     expect(command).toContain("cat > '/tmp/a.txt' << 'INFRAOPS_EOF'");
     expect(command).toContain('line1\nline2');
     expect(command).toContain('INFRAOPS_EOF');
@@ -204,10 +204,10 @@ describe('describeInstance', () => {
   });
 
   it('dev describes the OrbStack machine', () => {
-    getOrbMachineMock.mockReturnValueOnce('ubuntu');
+    getOrbMachineMock.mockReturnValueOnce('local-dev-ops-vm');
     const out = describeInstance('dev');
     expect(out).toContain('OrbStack');
-    expect(out).toContain('ubuntu');
+    expect(out).toContain('local-dev-ops-vm');
     expect(out).toContain('dev');
   });
 });

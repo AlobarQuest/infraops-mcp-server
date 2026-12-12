@@ -185,7 +185,7 @@ VPS_SSH_KEY_PATH            Default: ~/.ssh/hetzner_ed25519
 VPS_SSH_PASSPHRASE          SSH key passphrase, if the key is encrypted (optional)
 
 # Dev (orb run against OrbStack machine)
-VPS_DEV_ORB_MACHINE         Default: "ubuntu" — OrbStack machine name for the dev VPS
+VPS_DEV_ORB_MACHINE         Default: "local-dev-ops-vm" — OrbStack machine name for the dev VPS
 ```
 
 **Important:** when debugging Coolify-managed containers, the `instance` parameter on `vps_*` tools must match the `instance` you passed to `coolify_*` tools. Mismatched routing silently lands on the wrong host. This was the class of bug that introduced multi-instance VPS routing in v3.3.0 — see `issue-with-dev-coolify-04-12-2026.md` for the original filing.

@@ -6,7 +6,7 @@
  * no authorized_keys setup because OrbStack exposes each machine natively on the host.
  *
  * Environment variables:
- *   VPS_DEV_ORB_MACHINE - OrbStack machine name for the dev VPS (default: "ubuntu")
+ *   VPS_DEV_ORB_MACHINE - OrbStack machine name for the dev VPS (default: "local-dev-ops-vm")
  */
 export interface OrbExecResult {
     stdout: string;
