@@ -2,7 +2,7 @@
  * VPS dispatcher — routes VPS operations to the correct backend based on instance.
  *
  *   instance: "prod" → sshExec (OVHcloud at 40.160.102.182, root)
- *   instance: "dev"  → orbExec (OrbStack ubuntu machine, devon)
+ *   instance: "dev"  → orbExec (OrbStack local-dev-ops-vm machine, devon)
  *
  * This mirrors the multi-instance pattern already in place for coolify-client.ts so that
  * `coolify_list_applications({instance: "dev"})` and a follow-up `vps_exec({instance: "dev", ...})`
